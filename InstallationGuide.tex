@@ -42,7 +42,7 @@ This section is solely for those people who would rather not install around $10G
 
 A complete installation of \LaTeX{} as provided by \texttt{texlive} contains everything that you could ever require, but  the solver obviously does not  need all of it. If one were to cut down on the superfluous chunks of software, the resultant \LaTeX{} installation takes up around $4.4GB$ of space. What you save in space, you gain in the difficulty of the initial setup. Weigh your options well.
 
-\texttt{Texlive} offers  installations for both Windows and MacOS, and although I have tested only the Windows version, the necessary collections and packages remain the same regardless of operating system. The \texttt{texlive} installer offers various `schemes' in its advanced settings, which are predefined installation settings created for users, best suited for particular purposes. We  select the `custom' scheme, and setup all necessary settings ourselves.
+\texttt{Texlive} offers  installations for  Windows, Linux as well as MacOS, and although I have tested only the Windows version, the necessary collections and packages remain the same regardless of operating system. The \texttt{texlive} installer offers various `schemes' in its advanced settings, which are predefined installation settings created for users, best suited for particular purposes. We  select the `custom' scheme, and setup all necessary settings ourselves.
 
 All related and dependent packages are grouped under a `collection', which are self-contained, and are most sensibly installed as one unit. Under the `custom' scheme, one may select various collections to install initially. The  collections to be chosen are:
 \begin{setdef}
@@ -88,7 +88,7 @@ One may wonder about why so many languages are required for a basic compilation.
 
 Font definitions need not be touched, since \verb|\(script)font{}| depends on \texttt{fontspec},  not on \texttt{polyglossia} language switching.
 \section{\textsf{Compiling a LaTeX file}}
-Depending on preference, users of \LaTeX{} may use multiple methods of running it on a file. I will document three such methods here, but the user is encouraged to mess around with others as well:
+Depending on preference, users of \LaTeX{} may use multiple methods of running it on a file. I will document three useful methods here:
 \begin{enumerate}
     \item Console commands \item VS Code \item \TeX Studio
 \end{enumerate}
@@ -100,25 +100,24 @@ and point to the directory where the `.tex' source file resides. Then, one may r
 \begin{example}
     (latexengine) (additional argument) (File name).tex
 \end{example}
-to start compilation. If an error occurs, the `.log' file must be checked and the errors corrected. Using this method, it is possible to edit and compile using no more than  traditional `.txt' files and the console. An example using \texttt{lualatex} would be:
+to start compilation. If  error occur, the `.log' file must be checked, the errors corrected and the compilation repeated.  Using this method, it is possible to edit and compile using no more than  traditional `.txt' files and the console. An example using \texttt{lualatex} would be:
 \begin{example}
     \texttt{lualatex --shell-escape ENG.tex}
-\end{example}
-These commands are simple, and best suited for users who just want the solver to work, and have no interest in editing it further. 
-
+\end{example} 
 Alternatively, one may use the \texttt{latexmk} tool and run
 \begin{example}
     \texttt{latexmk -lualatex --shell-escape ENG.tex}
 \end{example}
+These commands are simple, and best suited for users who just want the solver to work, and have no interest in editing it further.
 
 A  source file normally requires multiple reruns before the final pdf is usable. This happens because of things like cross referencing, which cannot be handled in a single forward pass. The user must be aware of this if using base \texttt{lualatex} commands, and run \LaTeX{} multiple times until the output is correct. \texttt{ENG.tex} needs two complete `lualatex' compilations to generate a usable pdf: do not be surprised or worried if the output pdf looks incomplete or broken after a single run. \texttt{latexmk} on the other hand handles all completeness checks internally and need only be triggered once.
 
-\textbf{VS Code} is a code editor that offers a middle path between beauty and functionality. Using the tools provided by the \LaTeX{} extension, it is possible to easily edit and debug source files. The extension also provides a clean interface for common rerun patterns when compiling a source file, which are termed as  recipes. Using the `latexmk (lualatex)' recipe, the user can compile  with a single command, without worrying about rerun details. However, VS Code is ultimately a general code editor, and retains some console like properties.
+\textbf{VS Code} is a code editor that offers a middle path between beauty and functionality. Using the tools provided by the \LaTeX{} extension, it is possible to easily edit and debug source files. The extension also provides a clean interface for common rerun patterns when compiling a source file, which are termed as  recipes. Using the `latexmk (lualatex)' recipe, the user can compile  with a single click, without worrying about rerun details. However, VS Code is ultimately a general code editor, and retains some console like properties.
 
 \textbf{\TeX Studio} is a graphical user interface (GUI) created solely for the purpose of editing and compiling `.tex' files. This is the best alternative for someone who wishes to update and use the solver but doesn't want to deal with the headache of troubleshooting code. Everything has been  neatly sorted  and made intuitive enough, so that beginners do not get overwhelmed with unknown commands and their interpretations.
 
-Irrespective of the method used, the main file \texttt{ENG.tex} must be run using \texttt{lualatex --shell-escape}  for every run which introduces changes in the vector image pdf(s) generated by the  \texttt{tikz} package (stored in folder `figures'). If no  changes are made, \texttt{--shell-escape} is not necessary.
+Irrespective of the method used, the main file \texttt{ENG.tex} must be run using \texttt{lualatex --shell-escape}  for every run which introduces changes in the vector images generated by the  \texttt{tikz} package (stored in folder `figures'). If no \texttt{tikz} images  are changed, \texttt{--shell-escape} is not necessary.
 \begin{center}
-    \devanagarifont{ओजस अमित सेवेकर} - langsolve-en
+    \devanagarifont{ओजस अमित सेवेकर} --- \texttt{langsolve-en}
 \end{center}
 \end{document}

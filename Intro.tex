@@ -443,7 +443,7 @@ In order to get the right form of a verb (CV), first the appropriate cell from \
 \caption{Verb form calculation algorithm}
 \label{fig:enverbZ1}
 \end{figure}
-Since matrices have been properly introduced, basic matrix notation is required. Any matrix $\vm{A}$ has individual cells represented by notation (row, column). So the cell formed by the intersection of row $3$ and column $2$ will read $\vm{A}(3,2)$.  By default, the Aspect-Time matrix will be denoted by the symbol $\vm{T}$. The submatrix of a cell of $\vm{T}$ describing person and plurality changes will be denoted by $\vm{S}$. All cells of a particular dimension will be collectively denoted using `\texttt{:}', which makes the notation for the $i^{th}$ row of $\vm{T}$ as $\vm{T}(i,:)$, and for the $i^{th}$ column as $\vm{T}(:,i)$. Similarly, cell ranges can be defined using expressions like $\vm{T}(4,3\leftrightarrow 4)$ for the columns $3$ to $4$ including both of them for the $4^{th}$ row. MATLAB users will find themselves right at home.
+Since matrices have been properly introduced, basic matrix notation is required. Any matrix $\vm{A}$ has individual cells represented by notation (row, column). So the cell formed by the intersection of row $3$ and column $2$ will read $\vm{A}(3,2)$.  By default, the Aspect-Time matrix will be denoted by the symbol $\vm{T}$. The submatrix of a cell of $\vm{T}$ describing person and plurality changes will be denoted by $\vm{S}$. All cells of a particular dimension will be collectively denoted using `\texttt{:}', which makes the notation for the $i^{th}$ row of $\vm{T}$ as $\vm{T}(i,:)$, and for the $i^{th}$ column as $\vm{T}(:,i)$. Similarly, cell ranges can be defined using expressions like $\vm{T}(4,3\leftrightarrow 4)$ for the columns $3$ to $4$ including both of them for the $4^{th}$ row. Lastly, the notation $\vm{A}(:,:)=\vm{A}$ holds. MATLAB users will find themselves right at home.
 
 On the basis of the above notation and \autoref{fig:enverbZ1}, a particular verb form can be written as: $\vm{S}[\vm{T}(a,t)](p,m)$. If and only if (iff) politeness is relevant, an additional dimension $h$ at the end  in the form $(p,m,h)$ must be appended with the relevant degree. The degree $0$ is the most informal, whereas every natural number after it will represent an increase in formality. For denoting the highest possible formality in a perspective, the letter $\mathbb{H}$ will be used instead.
 
@@ -750,20 +750,20 @@ Lastly, describer subclauses can also be made for indefinite pronouns ($\vm{P}[b
 \end{example}
 Since English does not differentiate between something specific and indefinite in terms of the hook word, these examples end up being pointless for illustration.   Indefinite descriptions cannot be contracted. All the associated rules are otherwise the same.
 \subsubsection{Noun duplication}
-This has nothing to do with describer subclauses, but uses the same \{\textit{CoM} content \textit{CoM}\} style that they use. In this case, rather than separating similar ideas, the \textit{CoM} separates equivalent descriptions of the same entity:
+Duplications use the same \{\textit{CoM} content \textit{CoM}\} style that describer subclauses use. In this case, rather than separating similar ideas, the \textit{CoM} separates equivalent descriptions of the same entity:
 \begin{example}
     [The man], [the myth], [the legend] named \textsanskrit{चाणक्य} (Chanakya)
 \end{example}
-Naturally, only one of these is strictly necessary, and all of them must use the exact same cell of $\vm{C}$, since they are equivalent. All such duplications form a single combined unit. If a personal pronoun ($\vm{P}[a,In,:](1,:,0\leftrightarrow\mathbb{H})$) is to be duplicated, it must be used as the first unit:
+Naturally, only one of these is strictly necessary, and all of them must use the exact same cell of $\vm{C}$, since they are equivalent. All such duplications form a single combined unit. If a personal pronoun ($\vm{P}[a,In,:]$) is  duplicated, it must be used as the first unit:
 \begin{example}
     \begin{tabular}{c|c}
-    [We], [the people of India]\ldots & [You], [the monsters of old]\ldots
+    [We], [the old ones]\ldots & for [us], [the people of India]\ldots
     \end{tabular}
 \end{example}
-Keep in mind that this arrangement would mean something entirely different without the separating \itt{CoM}. In such a case, the personal pronoun behaves like a possessive pronoun ($\vm{P}[a,De,:\{:,0\leftrightarrow\mathbb{H}\}](1,:)$), and exactly two total internal units are allowed:
+If  the separating \itt{CoM} is eliminated, the association is made stronger. In such a case, the personal pronoun behaves like a possessive pronoun ($\vm{P}[a,De,:\{:,:\}]$), and exactly one  duplicated noun unit is allowed:
 \begin{example}
     \begin{tabular}{c|c}
-    [We] [Indians]\ldots & [You] [old monster]\ldots
+    for [us] [Indians]\ldots & [You] [old monster]\ldots
     \end{tabular}
 \end{example}
 \subsection{A closer look at units}
